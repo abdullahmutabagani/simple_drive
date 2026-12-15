@@ -4,8 +4,8 @@ require Rails.root.join("app/services/storage/database_storage")
 require Rails.root.join("app/services/storage/s3_storage")
 
 class StorageFactory
-  def self.build
-    case ENV.fetch("STORAGE_BACKEND", "local")
+  def self.build(backend = ENV.fetch("STORAGE_BACKEND", "local"))
+    case backend
     when "local"
       storage_path = ENV.fetch(
         "LOCAL_STORAGE_PATH",

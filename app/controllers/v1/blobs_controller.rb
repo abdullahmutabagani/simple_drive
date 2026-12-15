@@ -55,7 +55,7 @@ class V1::BlobsController < ApplicationController
                     status: :not_found
     end
 
-    storage = StorageFactory.build
+    storage = StorageFactory.build(blob.storage_backend)
     data = storage.retrieve(blob.id)
 
     render json: {
