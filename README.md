@@ -25,7 +25,7 @@ A Ruby on Rails API for storing and retrieving blobs using multiple interchangea
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/abdullahmutabagani/simple_drive.git
 cd simple_drive
 ```
 
@@ -50,6 +50,7 @@ Configure the following environment variables:
 |---|---|
 | `API_BEARER_TOKEN` | API authentication token |
 | `STORAGE_BACKEND` | Storage backend: `local`, `database`, or `s3` |
+| `LOCAL_STORAGE_PATH` | Local storage directory (optional; defaults to `storage/blobs`) |
 | `AWS_ACCESS_KEY_ID` | AWS access key (S3 only) |
 | `AWS_SECRET_ACCESS_KEY` | AWS secret key (S3 only) |
 | `AWS_REGION` | AWS region (S3 only) |
@@ -71,6 +72,12 @@ Select a storage backend:
 export STORAGE_BACKEND="local"
 ```
 
+For local storage, optionally configure the storage directory:
+
+```bash
+export LOCAL_STORAGE_PATH="/your/storage/directory"
+```
+
 Start the Rails server:
 
 ```bash
@@ -81,7 +88,7 @@ bin/rails server
 
 Set `STORAGE_BACKEND` to one of the following:
 
-- `local` — stores files in the local storage directory.
+- `local` — stores files in the configured local storage directory.
 - `database` — stores binary data in a separate PostgreSQL table.
 - `s3` — stores files in Amazon S3 using HTTP requests and AWS Signature Version 4.
 
